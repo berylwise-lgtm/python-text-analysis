@@ -96,9 +96,12 @@ if __name__ == "__main__":
 
     search_word = input("Enter a word to search for: ")
 
-    while not search_word.strip():
-        print("Please enter a valid word.")
-        search_word = input("Enter a word to search for: ")
+    while True:
+        if search_word.strip():
+            break
+        else:
+            print("Please enter a valid word.")
+            search_word = input("Enter a word to search for: ")
 
     print("\n--- TEXT ANALYSIS RESULTS ---")
     print("Word occurrences:", count_specific_word(article, search_word))
